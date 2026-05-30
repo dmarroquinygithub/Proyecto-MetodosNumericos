@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Conclusiones · Beto Numérico</title>
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">π</span>
+                <span class="logo-text">Beto Numérico</span>
+            </a>
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span><span></span><span></span>
+            </button>
+            <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="taylor.html" class="nav-link">Taylor</a>
+                <a href="lagrange.html" class="nav-link">Lagrange</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="recursos.html" class="nav-link">Recursos</a>
+                <a href="conclusiones.html" class="nav-link active">Conclusiones</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="method-header">
+        <div class="container">
+            <span class="method-tag">Reflexiones finales</span>
+            <h1 class="method-title">Conclusiones</h1>
+            <p class="method-subtitle">Lo que aprendimos durante el desarrollo del proyecto.</p>
+        </div>
+    </section>
+
+    
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3>Qué aprendimos</h3>
+                <ul>
+                    <li><strong>Fundamentos Matemáticos:</strong> Logramos diferenciar con claridad los conceptos de error de truncamiento y error de redondeo, entendiendo el primero como inherente al modelado matemático y el segundo como una limitación del hardware. Comprendimos que métodos como Newton-Raphson son algoritmos de linealización local que utilizan la derivada para encontrar aproximaciones asintóticas a una raíz, aunque raramente se obtiene un residuo de exactamente cero debido a la naturaleza iterativa y la aritmética de punto flotante.</li>
+                    <li><strong>Dominio de Herramientas:</strong> Aprendimos a utilizar MATLAB como una herramienta potente para el cálculo y la visualización. Esto incluye el salto de la visualización en 2D al espacio 3D (diferenciando mesh y surf), la manipulación avanzada de matrices (indexación y concatenación), y la distinción crucial entre archivos .m (código fuente) y .mat (datos binarios).</li>
+                    <li><strong>Desarrollo de Software:</strong> Adquirimos conocimientos básicos para diseñar y desarrollar Interfaces Gráficas de Usuario (GUI), lo que nos permite empaquetar algoritmos numéricos complejos en un entorno interactivo y visualmente accesible para el usuario final.</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>Qué dificultades encontramos</h3>
+                <ul>
+                    <li><strong>Abstracción Conceptual:</strong> La mayor dificultad conceptual radicó en asimilar el funcionamiento de funciones como meshgrid, que requieren una notable abstracción analítica para trabajar con matrices bidimensionales que representan coordenadas en un espacio tridimensional.</li>
+                    <li><strong>Atención al Detalle:</strong> La programación práctica exigió mucha atención al detalle, especialmente al gestionar propiedades estéticas y de distribución en gráficas (uso de subplot y yyaxis), y al realizar operaciones de concatenación y álgebra matricial, donde un error menor en el orden de filas o columnas provocaba bloqueos de dimension mismatch.</li>
+                    <li><strong>Curva de Aprendizaje:</strong> El entorno lógico para programar y hacer funcionar correctamente los componentes de una interfaz gráfica demandó una curva de aprendizaje y dedicación bastante exigente. Además, analizar si los resultados arrojados por un algoritmo iterativo cumplían con los criterios estrictos de precisión frente a la tolerancia permitida requería interpretar profundamente la física y matemática del problema.</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>Cómo nos ayudó la inteligencia artificial</h3>
+                <ul>
+                    <li><strong>Aclaración de Conceptos:</strong> Proporcionó explicaciones adicionales y estructuradas sobre temas abstractos como la función meshgrid o la clasificación de errores numéricos, ayudando a superar los obstáculos conceptuales iniciales.</li>
+                    <li><strong>Revisión y Estructuración:</strong> Colaboró en la redacción y organización de las ideas para los foros y este informe final, asegurando que los puntos clave se comunicaran con claridad y precisión técnica.</li>
+                </ul>
+            </div>
+
+            <div class="content-block">
+                <h3>Importancia de los métodos numéricos en Ingeniería en Sistemas</h3>
+                <ul>
+                    <li><strong>Resolución de Problemas Complejos:</strong> Los métodos numéricos son fundamentales para encontrar aproximaciones matemáticas controladas y eficientes a problemas de ingeniería que no pueden resolverse mediante métodos analíticos exactos o que son demasiado complejos.</li>
+                    <li><strong>Eficiencia Computacional:</strong> Entendimos que la computadora es una herramienta de cálculo masivo indispensable. Los métodos numéricos permiten estructurar y optimizar algoritmos para que la computadora pueda iterarlos velozmente, transformando cálculos teóricos en soluciones prácticas.</li>
+                    <li><strong>Soporte de Decisiones:</strong> La capacidad de modelar, simular y visualizar fenómenos complejos proporciona un soporte técnico crucial para la toma de decisiones informadas en el diseño y la gestión de sistemas.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Beto Numérico</h3>
+                    <p>Proyecto Final · Métodos Numéricos · Sección A</p>
+                    <p>Primer Semestre 2026</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Universidad</h3>
+                    <p>Universidad Mariano Gálvez de Guatemala</p>
+                    <p>Facultad de Ingeniería en Sistemas · Sede Jalapa</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Entrega</h3>
+                    <p>30 de mayo de 2026</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 · Hecho por estudiantes de Ingeniería en Sistemas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

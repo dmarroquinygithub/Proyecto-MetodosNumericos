@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Interpolación de Lagrange · Beto Numérico</title>
+    <meta name="description" content="Aprende el método de Interpolación de Lagrange paso a paso. Teoría, fórmula, ejemplo resuelto y programa en MATLAB.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- =============== ENCABEZADO Y MENÚ =============== -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">π</span>
+                <span class="logo-text">Beto Numérico</span>
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+                        <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="taylor.html" class="nav-link">Taylor</a>
+                <a href="lagrange.html" class="nav-link active">Lagrange</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="recursos.html" class="nav-link">Recursos</a>
+                <a href="conclusiones.html" class="nav-link">Conclusiones</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =============== ENCABEZADO MÉTODO =============== -->
+    <section class="method-header">
+        <div class="container">
+            <span class="method-tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="20" x2="21" y2="20"/><rect x="5" y="12" width="3" height="8"/><rect x="10.5" y="7" width="3" height="13"/><rect x="16" y="14" width="3" height="6"/></svg> Método de interpolación polinómica</span>
+            <h1 class="method-title">Interpolación de Lagrange</h1>
+            <p class="method-subtitle">
+                Cuando solo conoces algunos puntos de una función, Lagrange te ayuda a
+                construir el polinomio que pasa exactamente por todos ellos.
+            </p>
+        </div>
+    </section>
+
+    <!-- =============== ¿QUÉ ES? =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ¿Qué es la Interpolación de Lagrange?</h3>
+                <p>
+                    La <strong>Interpolación de Lagrange</strong> es un método numérico que nos permite
+                    construir un único polinomio que pasa <strong>exactamente</strong> por un conjunto
+                    de puntos conocidos. Es decir, si tenemos <em>n + 1</em> puntos de datos, Lagrange
+                    nos da el polinomio de grado <em>n</em> que los une a todos sin error en esos puntos.
+                </p>
+                <p>
+                    Imagínalo así: tienes mediciones de temperatura tomadas a las 8, 12 y 18 horas,
+                    pero quieres saber qué temperatura hizo a las 10 de la mañana. No tienes una
+                    fórmula que describa la temperatura del día, solo esos tres datos. Lagrange te
+                    permite <strong>construir un polinomio que pasa por los tres puntos</strong> y
+                    luego evaluarlo en x = 10 para estimar el valor faltante.
+                </p>
+                <p>
+                    Fue desarrollada por el matemático italo-francés <strong>Joseph-Louis Lagrange</strong>
+                    en el siglo XVIII, y aunque existen otros métodos de interpolación (Newton,
+                    splines, Hermite), el de Lagrange destaca por su <strong>simplicidad conceptual</strong>:
+                    no requiere resolver sistemas de ecuaciones, solo aplicar una fórmula directa.
+                </p>
+            </div>
+
+            <!-- ¿Para qué sirve? -->
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> ¿Para qué sirve?</h3>
+                <p>La Interpolación de Lagrange tiene aplicaciones muy variadas:</p>
+                <ul>
+                    <li><strong>Estimar valores faltantes:</strong> cuando tienes datos experimentales con huecos, puedes "rellenarlos" interpolando.</li>
+                    <li><strong>Reconstrucción de señales:</strong> en procesamiento de audio y video, se interpolan muestras para obtener mayor resolución.</li>
+                    <li><strong>Animación por computadora:</strong> permite generar movimientos suaves entre frames clave (<em>keyframes</em>) en gráficos 3D.</li>
+                    <li><strong>Análisis de datos experimentales:</strong> ingenieros y físicos usan Lagrange para ajustar curvas a mediciones de laboratorio.</li>
+                    <li><strong>Integración y derivación numérica:</strong> es la base de fórmulas como la de Newton-Cotes para integrar funciones desconocidas.</li>
+                    <li><strong>Predicción de tendencias:</strong> aunque con cuidado, puede usarse para estimar valores cercanos al rango de los datos.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== FÓRMULA GENERAL =============== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg> La fórmula general</h3>
+                <p>
+                    Dados <em>n + 1</em> puntos <em>(x₀, y₀), (x₁, y₁), ..., (xₙ, yₙ)</em>, el polinomio
+                    de interpolación de Lagrange se expresa así:
+                </p>
+
+                <div class="formula-display">
+                    <div class="formula-main">
+                        P(x) = Σ yᵢ · Lᵢ(x),  para i = 0, 1, ..., n
+                    </div>
+                    <p class="formula-note">
+                        Donde cada <em>Lᵢ(x)</em> es un <strong>polinomio base de Lagrange</strong>,
+                        definido como el producto de fracciones que vale 1 en <em>xᵢ</em> y 0 en
+                        todos los demás puntos.
+                    </p>
+                </div>
+
+                <div class="formula-display">
+                    <div class="formula-main">
+                        Lᵢ(x) = Π (x − xⱼ) / (xᵢ − xⱼ),  para j ≠ i
+                    </div>
+                    <p class="formula-note">
+                        Es decir, para cada punto <em>i</em> se construye una fracción multiplicando
+                        todos los <em>(x − xⱼ)</em> con <em>j</em> distinto de <em>i</em>, dividido
+                        entre todos los <em>(xᵢ − xⱼ)</em>.
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem;"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> ¿Qué significa cada parte?</h3>
+                <ul>
+                    <li><strong>(xᵢ, yᵢ):</strong> son los puntos de datos conocidos. Pueden venir de mediciones, tablas o experimentos.</li>
+                    <li><strong>Lᵢ(x):</strong> son los polinomios base. Cada uno está diseñado para "activarse" en su punto correspondiente y "apagarse" en los demás.</li>
+                    <li><strong>yᵢ · Lᵢ(x):</strong> al multiplicar cada base por su valor <em>yᵢ</em>, garantizamos que el polinomio pase por ese punto.</li>
+                    <li><strong>La suma Σ:</strong> al sumar todos los términos, obtenemos un solo polinomio que satisface todas las condiciones simultáneamente.</li>
+                    <li><strong>El grado del polinomio:</strong> con <em>n + 1</em> puntos, el polinomio resultante es de grado <em>n</em> como máximo.</li>
+                </ul>
+
+                <div class="alert-box alert-info">
+                    Una propiedad clave: el polinomio de interpolación de Lagrange es <strong>único</strong>.
+                    Si dos personas usan el mismo conjunto de puntos, obtendrán el mismo polinomio
+                    (aunque lo escriban en formas distintas).
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== PROCEDIMIENTO PASO A PASO =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Procedimiento paso a paso</h3>
+                <p>
+                    Para aplicar Interpolación de Lagrange a un conjunto de puntos, sigue estos pasos
+                    en orden:
+                </p>
+
+                <ol class="steps-list">
+                    <li><strong>Organiza tus datos</strong> en una tabla con los pares <em>(xᵢ, yᵢ)</em>. Asegúrate de que no haya valores repetidos en los <em>xᵢ</em>.</li>
+                    <li><strong>Cuenta los puntos:</strong> si tienes <em>n + 1</em> puntos, el polinomio resultante será de grado <em>n</em>.</li>
+                    <li><strong>Identifica el valor <em>x</em></strong> en el que quieres estimar <em>y</em>.</li>
+                    <li><strong>Construye cada polinomio base <em>Lᵢ(x)</em></strong> multiplicando los factores <em>(x − xⱼ) / (xᵢ − xⱼ)</em> para todo <em>j ≠ i</em>.</li>
+                    <li><strong>Evalúa cada <em>Lᵢ(x)</em></strong> en el valor de <em>x</em> que te interesa.</li>
+                    <li><strong>Multiplica cada <em>Lᵢ(x)</em> por su <em>yᵢ</em></strong> correspondiente.</li>
+                    <li><strong>Suma todos los productos</strong> para obtener <em>P(x)</em>, el valor interpolado.</li>
+                    <li><strong>Verifica la coherencia</strong> del resultado: el valor debe estar dentro o cerca del rango de los <em>yᵢ</em> originales.</li>
+                    <li><strong>Si quieres el polinomio completo</strong>, expande algebraicamente y suma términos semejantes.</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== EJEMPLO RESUELTO =============== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Ejemplo resuelto paso a paso</h3>
+                <p>
+                    Vamos a interpolar el valor de <strong>y</strong> en <strong>x = 2</strong> a
+                    partir de los siguientes puntos conocidos:
+                </p>
+
+                <div class="example-box">
+                    <div class="example-step">
+                        <div class="example-step-title">Datos del problema</div>
+                        <div class="example-step-content">
+                            Tenemos tres puntos (n + 1 = 3, por lo tanto n = 2):
+                            <div class="math-line">(x₀, y₀) = (1, 1)</div>
+                            <div class="math-line">(x₁, y₁) = (3, 9)</div>
+                            <div class="math-line">(x₂, y₂) = (4, 16)</div>
+                            Queremos estimar y cuando x = 2.
+                        </div>
+                    </div>
+
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 1: Construir L₀(x)</div>
+                        <div class="example-step-content">
+                            Excluimos i = 0 y multiplicamos los factores con j = 1 y j = 2:
+                            <div class="math-line">L₀(x) = [(x − x₁)(x − x₂)] / [(x₀ − x₁)(x₀ − x₂)]</div>
+                            <div class="math-line">L₀(x) = [(x − 3)(x − 4)] / [(1 − 3)(1 − 4)]</div>
+                            <div class="math-line">L₀(x) = [(x − 3)(x − 4)] / [(−2)(−3)] = [(x − 3)(x − 4)] / 6</div>
+                        </div>
+                    </div>
+
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 2: Construir L₁(x)</div>
+                        <div class="example-step-content">
+                            Excluimos i = 1 y multiplicamos los factores con j = 0 y j = 2:
+                            <div class="math-line">L₁(x) = [(x − x₀)(x − x₂)] / [(x₁ − x₀)(x₁ − x₂)]</div>
+                            <div class="math-line">L₁(x) = [(x − 1)(x − 4)] / [(3 − 1)(3 − 4)]</div>
+                            <div class="math-line">L₁(x) = [(x − 1)(x − 4)] / [(2)(−1)] = [(x − 1)(x − 4)] / (−2)</div>
+                        </div>
+                    </div>
+
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 3: Construir L₂(x)</div>
+                        <div class="example-step-content">
+                            Excluimos i = 2 y multiplicamos los factores con j = 0 y j = 1:
+                            <div class="math-line">L₂(x) = [(x − x₀)(x − x₁)] / [(x₂ − x₀)(x₂ − x₁)]</div>
+                            <div class="math-line">L₂(x) = [(x − 1)(x − 3)] / [(4 − 1)(4 − 3)]</div>
+                            <div class="math-line">L₂(x) = [(x − 1)(x − 3)] / [(3)(1)] = [(x − 1)(x − 3)] / 3</div>
+                        </div>
+                    </div>
+
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 4: Evaluar cada Lᵢ en x = 2</div>
+                        <div class="example-step-content">
+                            <div class="math-line">L₀(2) = [(2 − 3)(2 − 4)] / 6 = [(−1)(−2)] / 6 = 2/6 = 1/3</div>
+                            <div class="math-line">L₁(2) = [(2 − 1)(2 − 4)] / (−2) = [(1)(−2)] / (−2) = 1</div>
+                            <div class="math-line">L₂(2) = [(2 − 1)(2 − 3)] / 3 = [(1)(−1)] / 3 = −1/3</div>
+                        </div>
+                    </div>
+
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 5: Calcular P(2)</div>
+                        <div class="example-step-content">
+                            Sumamos cada yᵢ multiplicado por su Lᵢ(2):
+                            <div class="math-line">P(2) = y₀ · L₀(2) + y₁ · L₁(2) + y₂ · L₂(2)</div>
+                            <div class="math-line">P(2) = 1 · (1/3) + 9 · 1 + 16 · (−1/3)</div>
+                            <div class="math-line">P(2) = 1/3 + 9 − 16/3</div>
+                            <div class="math-line">P(2) = (1 − 16)/3 + 9 = −15/3 + 9 = −5 + 9 = 4</div>
+                        </div>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="result-label">Resultado final</div>
+                        <div class="result-value">P(2) = 4</div>
+                    </div>
+                </div>
+
+                <div class="alert-box alert-tip">
+                    Observa que los puntos elegidos (1,1), (3,9), (4,16) corresponden a
+                    <em>y = x²</em>. Como Lagrange con 3 puntos genera un polinomio de grado 2,
+                    reconstruyó exactamente la función original y <strong>P(2) = 2² = 4</strong>.
+                    ¡Coincide perfectamente!
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>Cuidado con la extrapolación.</strong> Si tu valor de <em>x</em> está
+                    fuera del rango de los datos (por ejemplo, x = 10 cuando tus puntos van de 1 a 4),
+                    el error puede crecer mucho. Lagrange es confiable <em>entre</em> los puntos
+                    conocidos, no tan fuera de ellos.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== INTERPRETACIÓN DEL RESULTADO =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg> Interpretación del resultado</h3>
+                <p>
+                    Cuando obtenemos un polinomio de Lagrange y lo evaluamos, el resultado nos
+                    dice <strong>el valor estimado de la función en un punto donde no teníamos dato</strong>.
+                </p>
+                <p>
+                    Hay varias cosas importantes a tener en cuenta al interpretar:
+                </p>
+                <ul>
+                    <li><strong>Pasa por todos los puntos:</strong> si evalúas P(x) en cualquier <em>xᵢ</em> original, obtendrás exactamente <em>yᵢ</em>. Esto es una buena forma de verificar tu cálculo.</li>
+                    <li><strong>El grado importa:</strong> con más puntos, el polinomio tiene mayor grado y puede oscilar mucho. Más datos no siempre significan mejor interpolación.</li>
+                    <li><strong>El fenómeno de Runge:</strong> al usar muchos puntos equiespaciados, el polinomio puede oscilar fuertemente cerca de los extremos. Es un problema famoso de Lagrange.</li>
+                    <li><strong>Interpolar vs extrapolar:</strong> interpolar (dentro del rango) es seguro; extrapolar (fuera del rango) puede dar resultados absurdos.</li>
+                </ul>
+
+                <div class="alert-box alert-tip">
+                    Una regla práctica: si tienes muchos puntos (más de 6 u 8), considera usar
+                    <strong>splines cúbicos</strong> en lugar de Lagrange. Los splines evitan las
+                    oscilaciones del polinomio de alto grado y suelen ser más precisos en la práctica.
+                </div>
+            </div>
+        </div>
+    </section>
+
+            <!-- =============== CAPTURAS DEL PROGRAMA =============== -->
+            <h2 class="section-title" style="margin-top: 3rem;"> Demostracion del programa</h2>
+            <p class="section-intro">
+                Así se ve nuestro programa funcionando. El usuario ingresa los vectores en la consola
+                de MATLAB y obtiene el polinomio interpolante junto con la gráfica.
+            </p>
+
+                       <!-- Video demostrativo del programa -->
+            <div class="video-demo-card">
+                <div class="video-demo-header">
+                    <h3 class="video-demo-title">
+                        Programa en MATLAB calculando la Interpolación de Lagrange paso a paso
+                    </h3>
+                    <p class="video-demo-subtitle">
+                        Observa el flujo completo: ingreso de los puntos, construcción del polinomio,
+                        y evaluación en el punto deseado, hasta obtener el valor interpolado y la gráfica comparativa.
+                    </p>
+                </div>
+                <div class="video-demo-player">
+                    <video controls preload="metadata" playsinline>
+                        <source src="videos/metodolagrange.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de video HTML5.
+                        <a href="videos/metodolagrange.mp4">Descarga el video aquí</a>.
+                    </video>
+                </div>
+                <div class="video-demo-caption">
+                    <strong>Video explicativo:</strong> ejecución completa del programa
+                    desarrollado en MATLAB para el método de la Serie de Taylor.
+                </div>
+            
+            <div class="video-demo-card" style="margin-top: 2rem;">
+                <div class="video-demo-header">
+                    <h3 class="video-demo-title">Interpolación de Lagrange resuelta a mano</h3>
+                    <p class="video-demo-subtitle">Desarrollo manual del método de Lagrange paso a paso.</p>
+                </div>
+                <div class="video-demo-player">
+                    <video controls preload="metadata" playsinline>
+                        <source src="videos/InterpolacionLagrange.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+</div>
+        </div>
+    </section>
+
+    <!-- =============== ERRORES COMUNES =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Errores comunes al usar Lagrange</h3>
+                <p>
+                    Cuando los estudiantes resuelven problemas con Interpolación de Lagrange, hay
+                    algunos errores que aparecen una y otra vez. Estos son los más frecuentes:
+                </p>
+
+                <div class="alert-box alert-warning">
+                    <strong>Incluir el término i = j.</strong> En el producto de cada <em>Lᵢ(x)</em>,
+                    <em>debes excluir</em> el caso <em>j = i</em>. Si lo incluyes, dividirás entre cero
+                    y el resultado será incorrecto.
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>Confundir numerador y denominador.</strong> En el numerador usas la
+                    variable <em>(x − xⱼ)</em>, mientras que en el denominador usas constantes
+                    <em>(xᵢ − xⱼ)</em>. Es un error común invertir o mezclar estos términos.
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>Repetir valores de x.</strong> Si dos puntos tienen el mismo <em>xᵢ</em>,
+                    el denominador se vuelve cero y el método falla. Verifica que todos los <em>xᵢ</em>
+                    sean distintos antes de empezar.
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>Olvidar que es un polinomio único.</strong> Si tu compañero obtiene una
+                    expresión distinta, no significa que uno esté mal: pueden ser la misma expresión
+                    sin simplificar. Compara <em>evaluando en los puntos originales</em>, no comparando
+                    las formas algebraicas.
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>Usar demasiados puntos.</strong> Más puntos no siempre es mejor. Con muchos
+                    datos equiespaciados aparece el <em>fenómeno de Runge</em>: oscilaciones extremas
+                    cerca de los bordes del intervalo.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== NAVEGACIÓN ENTRE SECCIONES =============== -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-nav">
+                <a href="taylor.html" class="section-nav-link">← Anterior: Taylor</a>
+                <a href="faq.html" class="section-nav-link">Siguiente: FAQ →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== PIE DE PÁGINA =============== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Beto Numérico</h3>
+                    <p>Proyecto Final · Métodos Numéricos · Sección A</p>
+                    <p>Primer Semestre 2026</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Universidad</h3>
+                    <p>Universidad Mariano Gálvez de Guatemala</p>
+                    <p>Facultad de Ingeniería en Sistemas</p>
+                    <p>Sede Jalapa</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Entrega</h3>
+                    <p>30 de mayo de 2026</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 · Hecho por estudiantes de Ingeniería en Sistemas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

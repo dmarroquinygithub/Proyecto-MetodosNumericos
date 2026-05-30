@@ -1,0 +1,500 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Serie de Taylor · Beto Numérico</title>
+    <meta name="description" content="Aprende la Serie de Taylor paso a paso. Teoría, fórmula, ejemplo resuelto y programa en MATLAB.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- =============== ENCABEZADO Y MENÚ =============== -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">π</span>
+                <span class="logo-text">Beto Numérico</span>
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+                        <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="taylor.html" class="nav-link active">Taylor</a>
+                <a href="lagrange.html" class="nav-link">Lagrange</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="recursos.html" class="nav-link">Recursos</a>
+                <a href="conclusiones.html" class="nav-link">Conclusiones</a>            </nav>
+        </div>
+    </header>
+
+    <!-- =============== ENCABEZADO MÉTODO =============== -->
+    <section class="method-header">
+        <div class="container">
+            <span class="method-tag"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg> Método trabajado anteriormente</span>
+            <h1 class="method-title">Serie de Taylor</h1>
+            <p class="method-subtitle">
+                El arte de aproximar funciones complicadas usando polinomios simples.
+                Una de las herramientas más poderosas del cálculo numérico.
+            </p>
+        </div>
+    </section>
+
+    <!-- =============== ¿QUÉ ES? =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> ¿Qué es la Serie de Taylor?</h3>
+                <p>
+                    La <strong>Serie de Taylor</strong> es un método matemático que nos permite
+                    aproximar el valor de una función complicada usando una suma de términos
+                    más sencillos llamados polinomios. La idea principal es que, si conocemos
+                    el valor de una función y sus derivadas en un punto específico, podemos
+                    "construir" una versión aproximada de esa función cerca de ese punto.
+                </p>
+                <p>
+                    Imagínalo así: si quisieras dibujar una curva muy compleja, pero solo tienes
+                    una regla, podrías dibujar muchas pequeñas líneas rectas que, juntas,
+                    se parezcan a la curva original. La Serie de Taylor hace algo similar,
+                    pero matemáticamente: <strong>convierte funciones difíciles en polinomios fáciles
+                    de calcular</strong>.
+                </p>
+                <p>
+                    Fue desarrollada por el matemático inglés <strong>Brook Taylor</strong> en 1715,
+                    y desde entonces se ha convertido en una de las herramientas más utilizadas
+                    en física, ingeniería, computación y métodos numéricos.
+                </p>
+            </div>
+
+            <!-- ¿Para qué sirve? -->
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> ¿Para qué sirve?</h3>
+                <p>La Serie de Taylor tiene aplicaciones que vas a encontrar en muchos lugares:</p>
+                <ul>
+                    <li><strong>Calculadoras y computadoras:</strong> cuando presionas <em>sin(x)</em> o <em>e^x</em> en tu calculadora, lo que realmente calcula es una aproximación con Series de Taylor.</li>
+                    <li><strong>Gráficos por computadora:</strong> los videojuegos y simulaciones usan Taylor para calcular trayectorias, luces y físicas en tiempo real.</li>
+                    <li><strong>Ingeniería de control:</strong> permite linealizar sistemas no lineales para poder controlarlos.</li>
+                    <li><strong>Métodos numéricos avanzados:</strong> es la base de métodos como Runge-Kutta para resolver ecuaciones diferenciales.</li>
+                    <li><strong>Análisis de errores:</strong> permite estimar qué tan precisa es una aproximación numérica.</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== FÓRMULA GENERAL =============== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg> La fórmula general</h3>
+                <p>
+                    La Serie de Taylor de una función <em>f(x)</em> alrededor de un punto <em>a</em>
+                    se expresa así:
+                </p>
+
+                <div class="formula-display">
+                    <div class="formula-main">
+                        f(x) ≈ f(a) + f'(a)(x−a) + f''(a)(x−a)²/2! + f'''(a)(x−a)³/3! + ... + f⁽ⁿ⁾(a)(x−a)ⁿ/n!
+                    </div>
+                    <p class="formula-note">
+                        Donde <em>f⁽ⁿ⁾(a)</em> es la n-ésima derivada de <em>f</em> evaluada en el punto <em>a</em>,
+                        y <em>n!</em> es el factorial de n.
+                    </p>
+                </div>
+
+                <h3 style="margin-top: 2rem;"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg> ¿Qué significa cada parte?</h3>
+                <ul>
+                    <li><strong>f(a):</strong> es el valor de la función en el punto donde queremos hacer la expansión. Es nuestro "punto de partida".</li>
+                    <li><strong>f'(a), f''(a), f'''(a):</strong> son las derivadas de la función evaluadas en <em>a</em>. Cada derivada agrega más "información" sobre el comportamiento de la curva.</li>
+                    <li><strong>(x−a):</strong> es la distancia desde el punto de expansión hasta donde queremos aproximar. Mientras más cerca esté <em>x</em> de <em>a</em>, mejor será la aproximación.</li>
+                    <li><strong>n!:</strong> el factorial. Sirve para "normalizar" cada término y hace que los términos lejanos pesen menos.</li>
+                    <li><strong>n:</strong> el orden del polinomio. A mayor orden, mejor aproximación, pero también más cálculos.</li>
+                </ul>
+
+                <div class="alert-box alert-info">
+                    Cuando el punto de expansión es <strong>a = 0</strong>, la Serie de Taylor recibe un nombre
+                    especial: <strong>Serie de Maclaurin</strong>. Es un caso particular muy usado porque
+                    simplifica mucho los cálculos.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== PROCEDIMIENTO PASO A PASO =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/></svg> Procedimiento paso a paso</h3>
+                <p>
+                    Para aplicar la Serie de Taylor a cualquier función, sigue estos pasos
+                    en orden:
+                </p>
+
+                <ol class="steps-list">
+                    <li><strong>Identifica la función</strong> que vas a aproximar. Por ejemplo: <em>f(x) = eˣ</em>.</li>
+                    <li><strong>Elige el punto de expansión <em>a</em></strong>. Lo ideal es elegir un punto donde la función y sus derivadas sean fáciles de calcular (como 0 o 1).</li>
+                    <li><strong>Decide el orden <em>n</em></strong> del polinomio. A mayor <em>n</em>, mejor aproximación.</li>
+                    <li><strong>Calcula las derivadas</strong> de la función hasta el orden <em>n</em>: f'(x), f''(x), f'''(x), ..., f⁽ⁿ⁾(x).</li>
+                    <li><strong>Evalúa cada derivada en el punto <em>a</em></strong>: obtén f(a), f'(a), f''(a), etc.</li>
+                    <li><strong>Sustituye en la fórmula</strong> de la Serie de Taylor cada valor calculado.</li>
+                    <li><strong>Simplifica el polinomio</strong> resultante combinando términos.</li>
+                    <li><strong>Evalúa el polinomio</strong> en el valor de <em>x</em> que deseas aproximar.</li>
+                    <li><strong>Compara con el valor real</strong> y calcula el error verdadero (Et) y porcentual (Ep).</li>
+                </ol>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== EJEMPLO RESUELTO =============== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M11 4H4a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2v-7"/><path d="M18.5 2.5a2.121 2.121 0 0 1 3 3L12 15l-4 1 1-4 9.5-9.5z"/></svg> Ejemplo resuelto paso a paso</h3>
+                <p>
+                    Vamos a aproximar <strong>f(x) = eˣ</strong> alrededor del punto
+                    <strong>a = 0</strong> con un polinomio de orden <strong>n = 4</strong>,
+                    y evaluaremos en <strong>x = 0.5</strong> (es decir, h = 0.5).
+                </p>
+
+                <div class="example-box">
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 1: Calcular las derivadas</div>
+                        <div class="example-step-content">
+                            Una propiedad mágica de <em>eˣ</em>: todas sus derivadas son <em>eˣ</em>.
+                            <div class="math-line">f(x) = eˣ</div>
+                            <div class="math-line">f'(x) = eˣ</div>
+                            <div class="math-line">f''(x) = eˣ</div>
+                            <div class="math-line">f'''(x) = eˣ</div>
+                            <div class="math-line">f⁽⁴⁾(x) = eˣ</div>
+                        </div>
+                    </div>
+
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 2: Evaluar las derivadas en a = 0</div>
+                        <div class="example-step-content">
+                            Como e⁰ = 1, todas las derivadas valen 1 en el punto a = 0.
+                            <div class="math-line">f(0) = e⁰ = 1</div>
+                            <div class="math-line">f'(0) = 1</div>
+                            <div class="math-line">f''(0) = 1</div>
+                            <div class="math-line">f'''(0) = 1</div>
+                            <div class="math-line">f⁽⁴⁾(0) = 1</div>
+                        </div>
+                    </div>
+
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 3: Sustituir en la fórmula de Taylor</div>
+                        <div class="example-step-content">
+                            Como a = 0, el término (x − a) se convierte en simplemente x.
+                            <div class="math-line">T(x) = 1 + 1·x + 1·x²/2! + 1·x³/3! + 1·x⁴/4!</div>
+                            <div class="math-line">T(x) = 1 + x + x²/2 + x³/6 + x⁴/24</div>
+                        </div>
+                    </div>
+
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 4: Evaluar el polinomio en x = 0.5</div>
+                        <div class="example-step-content">
+                            <div class="math-line">T(0.5) = 1 + 0.5 + (0.5)²/2 + (0.5)³/6 + (0.5)⁴/24</div>
+                            <div class="math-line">T(0.5) = 1 + 0.5 + 0.125 + 0.020833 + 0.002604</div>
+                            <div class="math-line">T(0.5) ≈ 1.648437</div>
+                        </div>
+                    </div>
+
+                    <div class="example-step">
+                        <div class="example-step-title">Paso 5: Comparar con el valor real</div>
+                        <div class="example-step-content">
+                            El valor real de e^(0.5) es aproximadamente 1.648721.
+                            <div class="math-line">Valor real: e^(0.5) ≈ 1.648721</div>
+                            <div class="math-line">Valor aproximado: T(0.5) ≈ 1.648437</div>
+                            <div class="math-line">Error verdadero (Et) = 1.648721 − 1.648437 = 0.000284</div>
+                            <div class="math-line">Error porcentual (Ep) = |0.000284 / 1.648721| × 100 ≈ 0.0172 %</div>
+                        </div>
+                    </div>
+
+                    <div class="result-box">
+                        <div class="result-label">Resultado final</div>
+                        <div class="result-value">e^(0.5) ≈ 1.648437 con un error de solo 0.0172 %</div>
+                    </div>
+                </div>
+
+                <div class="alert-box alert-tip">
+                    Con apenas <strong>4 términos</strong>, logramos una precisión de tres decimales.
+                    Si usáramos más términos (n = 6 o n = 8), el error sería prácticamente cero. Por eso
+                    las calculadoras usan Taylor: pueden calcular cualquier función con la precisión
+                    que quieran.
+                </div>
+
+                <div class="alert-box alert-warning">
+                    Mientras más lejos esté <em>x</em> del punto <em>a</em>, mayor será el error.
+                    Por ejemplo, si intentamos aproximar e^(5) usando una Serie de Taylor centrada
+                    en a = 0, necesitaríamos muchísimos términos para obtener buena precisión.
+                    <strong>Elige el punto de expansión cerca del valor que quieres aproximar.</strong>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== INTERPRETACIÓN DEL RESULTADO =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 2A2.5 2.5 0 0 1 12 4.5v15a2.5 2.5 0 0 1-4.96.44 2.5 2.5 0 0 1-2.96-3.08 3 3 0 0 1-.34-5.58 2.5 2.5 0 0 1 1.32-4.24 2.5 2.5 0 0 1 1.98-3A2.5 2.5 0 0 1 9.5 2Z"/><path d="M14.5 2A2.5 2.5 0 0 0 12 4.5v15a2.5 2.5 0 0 0 4.96.44 2.5 2.5 0 0 0 2.96-3.08 3 3 0 0 0 .34-5.58 2.5 2.5 0 0 0-1.32-4.24 2.5 2.5 0 0 0-1.98-3A2.5 2.5 0 0 0 14.5 2Z"/></svg> Interpretación del resultado</h3>
+                <p>
+                    Cuando obtenemos un polinomio de Taylor y lo evaluamos, el resultado nos
+                    dice <strong>qué tan bien aproximamos la función real con un polinomio</strong>.
+                </p>
+                <p>
+                    Hay tres cosas importantes que debes observar al interpretar:
+                </p>
+                <ul>
+                    <li><strong>El error verdadero (Et):</strong> es la diferencia exacta entre el valor real y el aproximado. Mientras más pequeño, mejor.</li>
+                    <li><strong>El error porcentual (Ep):</strong> nos dice qué tan grande es el error relativo al valor real. Es más útil que el error verdadero porque no depende de la escala.</li>
+                    <li><strong>El comportamiento al aumentar n:</strong> si aumentas el orden y el error disminuye, significa que la serie está convergiendo correctamente. Si no, puede que necesites cambiar el punto de expansión.</li>
+                </ul>
+
+                <div class="alert-box alert-tip">
+                    Una regla práctica: si <strong>el error porcentual es menor al 1%</strong>, la
+                    aproximación es excelente para la mayoría de aplicaciones de ingeniería. Si es
+                    menor al 0.01%, es considerada de altísima precisión.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== EL PROGRAMA EN MATLAB =============== -->
+    <section class="section section-alt">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg> Nuestro programa en MATLAB</h3>
+                <p>
+                    Para automatizar todos estos cálculos, desarrollamos un programa en
+                    <strong>MATLAB</strong> que aplica la Serie de Taylor a cualquier función que
+                    el usuario ingrese.
+                </p>
+
+                <p><strong>¿Qué hace nuestro programa?</strong></p>
+                <ul>
+                    <li>Pide al usuario que ingrese la función <em>f(x)</em> en formato texto.</li>
+                    <li>Pide el punto de expansión <em>a</em>, el orden del polinomio <em>n</em> y el valor de <em>h</em>.</li>
+                    <li>Calcula automáticamente el polinomio de Taylor usando la función <code>taylor()</code> de MATLAB.</li>
+                    <li>Evalúa la función real y la aproximada en <em>xi = a + h</em>.</li>
+                    <li>Calcula el error verdadero y el error porcentual.</li>
+                    <li>Genera una gráfica comparativa entre la función real y el polinomio de Taylor.</li>
+                </ul>
+
+                <div class="code-block">
+<pre>% SERIE DE TAYLOR - Fragmento clave del código
+clc;
+clear;
+close all;
+
+syms x
+
+disp('          SERIE DE TAYLOR')
+disp('Este programa permite ingresar una funcion')
+disp('y calcular su aproximacion mediante Taylor.')
+
+
+% Ingreso de datos por el usuario
+funcionTexto = input('Ingrese la funcion f(x): ', 's');
+f = str2sym(funcionTexto);
+
+a = input('Ingrese el punto de expansion a: ');
+n = input('Ingrese el orden del polinomio de Taylor: ');
+h = input('Ingrese el valor de h: ');
+
+% Calculo del punto a evaluar
+xi_1 = a + h;
+
+% Dominio para la grafica
+dominio = [a xi_1];
+
+if dominio(1) == dominio(2)
+    dominio = [a-1 a+1];
+end
+
+% Calculo del polinomio de Taylor
+T = taylor(f, x, 'ExpansionPoint', a, 'Order', n+1);
+
+% Evaluacion de la funcion real y la aproximada
+valorReal = subs(f, x, xi_1);
+valorAproximado = subs(T, x, xi_1);
+
+% Calculo de errores
+Et = valorReal - valorAproximado;
+
+if valorReal ~= 0
+    Ep = abs(Et / valorReal) * 100;
+else
+    Ep = NaN;
+end
+
+% Mostrar resultados
+fprintf(' RESULTADOS ')
+fprintf('Funcion ingresada: %s\n', char(f))
+fprintf('Punto de expansion a: %.4f\n', a)
+fprintf('Orden del polinomio: %d\n', n)
+fprintf('Valor de h: %.4f\n', h)
+fprintf('Valor evaluado xi = a + h: %.4f\n', xi_1)
+fprintf('Polinomio de Taylor: %s\n', char(T))
+fprintf('Valor Real: %.6f\n', double(valorReal))
+fprintf('Valor Aproximado: %.6f\n', double(valorAproximado))
+fprintf('Error Verdadero: %.6f\n', double(Et))
+
+if isnan(Ep)
+    fprintf('Error Porcentual: No se puede calcular porque el valor real es cero\n')
+else
+    fprintf('Error Porcentual: %.4f%%\n', double(Ep))
+end
+
+% Grafica
+figure;
+fplot(f, dominio, 'LineWidth', 2)
+hold on
+fplot(T, dominio, '--', 'LineWidth', 2)
+
+legend('Funcion real', 'Polinomio de Taylor')
+title('Comparacion entre la Funcion Real y la Serie de Taylor')
+xlabel('x')
+ylabel('f(x)')
+grid on</pre>
+                </div>
+
+                <p>
+                    El programa utiliza <strong>matemática simbólica</strong> (<code>syms x</code>),
+                    lo que significa que MATLAB trabaja con la función como un objeto matemático real,
+                    no solo con números. Esto le permite calcular derivadas exactas y construir el
+                    polinomio de Taylor de forma analítica.
+                </p>
+
+                <a href="recursos.html" class="download-btn"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg> Descargar código completo</a>
+            </div>
+
+            <!-- =============== CAPTURAS DEL PROGRAMA =============== -->
+            <h2 class="section-title" style="margin-top: 3rem;">Demostracion del programa</h2>
+            <p class="section-intro">
+                Así se ve nuestro programa funcionando. El usuario ingresa los datos en la consola
+                de MATLAB y obtiene los resultados junto con la gráfica.
+            </p>
+
+            <!-- Video demostrativo del programa -->
+            <div class="video-demo-card">
+                <div class="video-demo-header">
+                    <h3 class="video-demo-title">
+                        Programa en MATLAB calculando la Serie de Taylor paso a paso
+                    </h3>
+                    <p class="video-demo-subtitle">
+                        Observa el flujo completo: ingreso de la función, punto de expansión,
+                        orden del polinomio y el incremento <em>h</em>, hasta obtener el polinomio
+                        aproximado, los errores (Et y Ep) y la gráfica comparativa.
+                    </p>
+                </div>
+                <div class="video-demo-player">
+                    <video controls preload="metadata" playsinline>
+                        <source src="videos/metodotaylor.mp4" type="video/mp4">
+                        Tu navegador no soporta la reproducción de video HTML5.
+                        <a href="videos/metodotaylor.mp4">Descarga el video aquí</a>.
+                    </video>
+                </div>
+                <div class="video-demo-caption">
+                    <strong>Video explicativo:</strong> ejecución completa del programa
+                    desarrollado en MATLAB para el método de la Serie de Taylor.
+                </div>
+            
+            <div class="video-demo-card" style="margin-top: 2rem;">
+                <div class="video-demo-header">
+                    <h3 class="video-demo-title">Serie de Taylor resuelta a mano</h3>
+                    <p class="video-demo-subtitle">Explicación del procedimiento matemático paso a paso para construir la Serie de Taylor.</p>
+                </div>
+                <div class="video-demo-player">
+                    <video controls preload="metadata" playsinline>
+                        <source src="videos/SerieTaylor.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+</div>
+        </div>
+    </section>
+
+    <!-- =============== ERRORES COMUNES =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.29 3.86 1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/><line x1="12" y1="9" x2="12" y2="13"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg> Errores comunes al usar Taylor</h3>
+                <p>
+                    Cuando los estudiantes resuelven problemas con Serie de Taylor, hay algunos
+                    errores que aparecen una y otra vez. Estos son los más frecuentes:
+                </p>
+
+                <div class="alert-box alert-warning">
+                    <strong>Olvidar el factorial.</strong> El término más común que se omite es el
+                    <em>n!</em> en el denominador. Sin él, el polinomio queda incorrecto y los errores
+                    se disparan.
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>Confundir el orden del polinomio con la cantidad de términos.</strong>
+                    Un polinomio de Taylor de orden <em>n</em> tiene <em>n+1</em> términos (incluyendo
+                    el término constante f(a)).
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>Evaluar lejos del punto de expansión.</strong> La Serie de Taylor solo
+                    aproxima bien cerca del punto <em>a</em>. Si necesitas evaluar lejos, considera
+                    cambiar el punto de expansión.
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>Errores al calcular derivadas.</strong> Un error de cálculo en una derivada
+                    se propaga a todos los términos siguientes. Verifica siempre tus derivadas con cuidado.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== NAVEGACIÓN ENTRE SECCIONES =============== -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-nav">
+                <a href="index.html" class="section-nav-link">← Volver al inicio</a>
+                <a href="lagrange.html" class="section-nav-link">Siguiente: Lagrange →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== PIE DE PÁGINA =============== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Beto Numérico</h3>
+                    <p>Proyecto Final · Métodos Numéricos · Sección A</p>
+                    <p>Primer Semestre 2026</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Universidad</h3>
+                    <p>Universidad Mariano Gálvez de Guatemala</p>
+                    <p>Facultad de Ingeniería en Sistemas</p>
+                    <p>Sede Jalapa</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Entrega</h3>
+                    <p>30 de mayo de 2026</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 · Hecho por estudiantes de Ingeniería en Sistemas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

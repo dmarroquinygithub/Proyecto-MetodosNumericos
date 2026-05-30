@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Beto Numérico y el Aprendizaje Colaborativo</title>
+    <meta name="description" content="Proyecto educativo de Métodos Numéricos - Serie de Taylor e Interpolación de Lagrange. Universidad Mariano Gálvez, Jalapa.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+    
+<body>
+
+    <!-- =============== ENCABEZADO Y MENÚ =============== -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">π</span>
+                <span class="logo-text">Beto Numérico</span>
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+                        <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link active">Inicio</a>
+                <a href="taylor.html" class="nav-link">Taylor</a>
+                <a href="lagrange.html" class="nav-link">Lagrange</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="recursos.html" class="nav-link">Recursos</a>
+                <a href="conclusiones.html" class="nav-link">Conclusiones</a>            </nav>
+        </div>
+    </header>
+
+    <!-- =============== PORTADA (HERO) =============== -->
+    <section class="hero">
+        <div class="container hero-container">
+            <div class="hero-content">
+                <span class="hero-badge"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg> Proyecto Final · Métodos Numéricos 2026</span>
+                <h1 class="hero-title">
+                    Beto Numérico y el
+                    <span class="hero-highlight">Aprendizaje Colaborativo</span>
+                </h1>
+                <p class="hero-subtitle">
+                    Aprende métodos numéricos paso a paso. Explora la Serie de Taylor,
+                    descubre la Interpolación de Lagrange y prueba nuestra aplicación
+                    interactiva en MATLAB.
+                </p>
+                <div class="hero-buttons">
+                    <a href="lagrange.html" class="btn btn-primary">Explorar Lagrange →</a>
+                </div>
+            </div>
+            <div class="hero-visual">
+                <div class="hero-formula">
+                    <div class="formula-box">
+                        <span class="formula-label">Polinomio de Lagrange</span>
+                        <span class="formula-text">P(x) = Σ y<sub>i</sub> · L<sub>i</sub>(x)</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== BIENVENIDA =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="welcome-card">
+                <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 11V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2"/><path d="M14 10V4a2 2 0 0 0-2-2 2 2 0 0 0-2 2v2"/><path d="M10 10.5V6a2 2 0 0 0-2-2 2 2 0 0 0-2 2v8"/><path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/></svg> Bienvenido a nuestro proyecto</h2>
+                <p class="welcome-text">
+                    Esta página web es el resultado del trabajo colaborativo de cinco
+                    estudiantes de Ingeniería en Sistemas de la Universidad Mariano
+                    Gálvez, sede Jalapa. Aquí reunimos lo aprendido durante el curso
+                    de Métodos Numéricos y lo transformamos en un recurso educativo
+                    pensado para que <strong>cualquier estudiante</strong> pueda entender,
+                    practicar y disfrutar estos temas.
+                </p>
+                <p class="welcome-text">
+                    No necesitas tener experiencia previa. Te guiaremos paso a paso
+                    por la teoría, los ejemplos resueltos y una aplicación interactiva
+                    desarrollada en MATLAB App Designer.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== ¿QUÉ SON LOS MÉTODOS NUMÉRICOS? =============== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="12" y1="10" x2="14" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="12" y1="14" x2="14" y2="14"/><line x1="8" y1="18" x2="10" y2="18"/></svg> ¿Qué son los Métodos Numéricos?</h2>
+            <p class="section-intro">
+                Los métodos numéricos son técnicas matemáticas que utilizamos para
+                resolver problemas que serían muy difíciles —o imposibles— de resolver
+                de forma exacta. En lugar de buscar la solución perfecta, encontramos
+                una solución <strong>aproximada</strong>, pero con un error tan pequeño
+                que resulta perfectamente útil en la práctica.
+            </p>
+
+            <div class="cards-grid">
+                <div class="card">
+                    <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg></div>
+                    <h3 class="card-title">Resolver lo complicado</h3>
+                    <p class="card-text">
+                        Permiten resolver ecuaciones, integrales y sistemas que no
+                        tienen una solución exacta fácil de obtener.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg></div>
+                    <h3 class="card-title">Base de la computación</h3>
+                    <p class="card-text">
+                        Detrás de los videojuegos, simuladores, inteligencia artificial
+                        y gráficos por computadora hay métodos numéricos trabajando.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="20" x2="21" y2="20"/><rect x="5" y="12" width="3" height="8"/><rect x="10.5" y="7" width="3" height="13"/><rect x="16" y="14" width="3" height="6"/></svg></div>
+                    <h3 class="card-title">Análisis de datos</h3>
+                    <p class="card-text">
+                        Sirven para interpretar información, predecir tendencias y
+                        encontrar patrones cuando solo tenemos datos discretos.
+                    </p>
+                </div>
+                <div class="card">
+                    <div class="card-icon"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.26-2 5-2 5s3.74-.5 5-2c.71-.84.7-2.13-.09-2.91a2.18 2.18 0 0 0-2.91-.09Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.95A12.88 12.88 0 0 1 22 2c0 2.72-.78 7.5-6 11a22.35 22.35 0 0 1-4 2Z"/><path d="M9 12H4s.55-3.03 2-4c1.62-1.08 5 0 5 0"/><path d="M12 15v5s3.03-.55 4-2c1.08-1.62 0-5 0-5"/></svg></div>
+                    <h3 class="card-title">Ingeniería real</h3>
+                    <p class="card-text">
+                        Desde el diseño de un puente hasta el lanzamiento de un cohete,
+                        los métodos numéricos están presentes en cada cálculo.
+                    </p>
+                </div>
+            </div>
+
+            <div class="info-box">
+                <strong>Dato importante:</strong> En Ingeniería en Sistemas, los
+                métodos numéricos son la base para entender cómo funcionan algoritmos
+                de inteligencia artificial, motores gráficos y simulaciones físicas.
+                Aprenderlos bien te abre puertas en muchas áreas.
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== PROPÓSITO DE LA PÁGINA =============== -->
+    <section class="section">
+        <div class="container">
+            <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg> Propósito de esta página</h2>
+            <div class="purpose-grid">
+                <div class="purpose-item">
+                    <span class="purpose-number">01</span>
+                    <h3>Explicar con claridad</h3>
+                    <p>Que cualquier estudiante pueda entender los métodos sin sentirse perdido.</p>
+                </div>
+                <div class="purpose-item">
+                    <span class="purpose-number">02</span>
+                    <h3>Ejemplos resueltos</h3>
+                    <p>Cada método tiene un ejemplo paso a paso, con todos los cálculos visibles.</p>
+                </div>
+                <div class="purpose-item">
+                    <span class="purpose-number">03</span>
+                    <h3>Programa interactivo</h3>
+                    <p>Una app en MATLAB donde puedes ingresar tus propios datos y ver resultados.</p>
+                </div>
+                <div class="purpose-item">
+                    <span class="purpose-number">04</span>
+                    <h3>Recursos descargables</h3>
+                    <p>PDFs, código fuente y materiales para que sigas aprendiendo por tu cuenta.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== ACCESO RÁPIDO A SECCIONES =============== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="3 6 9 3 15 6 21 3 21 18 15 21 9 18 3 21"/><line x1="9" y1="3" x2="9" y2="18"/><line x1="15" y1="6" x2="15" y2="21"/></svg> Explora la página</h2>
+            <p class="section-intro">
+                Te dejamos los accesos directos a cada sección. Puedes recorrerlas
+                en el orden que quieras, aunque te recomendamos empezar por la teoría.
+            </p>
+
+            <div class="nav-cards">
+                <a href="taylor.html" class="nav-card">
+                    <div class="nav-card-icon">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 17l6-6 4 4 8-8"/><path d="M14 7h7v7"/></svg>
+                    </div>
+                    <h3>Serie de Taylor</h3>
+                    <p>El método que trabajamos antes. Aproximación de funciones.</p>
+                    <span class="nav-card-link">Ir a Taylor →</span>
+                </a>
+                <a href="lagrange.html" class="nav-card">
+                    <div class="nav-card-icon">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><line x1="3" y1="20" x2="21" y2="20"/><rect x="5" y="12" width="3" height="8"/><rect x="10.5" y="7" width="3" height="13"/><rect x="16" y="14" width="3" height="6"/></svg>
+                    </div>
+                    <h3>Interpolación de Lagrange</h3>
+                    <p>Nuestro método nuevo. Encuentra el polinomio que pasa por tus puntos.</p>
+                    <span class="nav-card-link">Ir a Lagrange →</span>
+                </a>
+                <a href="recursos.html" class="nav-card">
+                    <div class="nav-card-icon">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                    </div>
+                    <h3>App MATLAB</h3>
+                    <p>Aplicación interactiva con interfaz gráfica. Descarga el archivo .mlapp.</p>
+                    <span class="nav-card-link">Descargar app →</span>
+                </a>
+                <a href="faq.html" class="nav-card">
+                    <div class="nav-card-icon">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    </div>
+                    <h3>Preguntas frecuentes</h3>
+                    <p>Dudas comunes resueltas para que no te quedes atorado.</p>
+                    <span class="nav-card-link">Ver FAQ →</span>
+                </a>
+                <a href="recursos.html" class="nav-card">
+                    <div class="nav-card-icon">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                    </div>
+                    <h3>Recursos descargables</h3>
+                    <p>Código, PDFs, presentación y todo el material del proyecto.</p>
+                    <span class="nav-card-link">Descargar →</span>
+                </a>
+                <a href="video.html" class="nav-card" style="display:none">
+                    <div class="nav-card-icon">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2"/></svg>
+                    </div>
+                    <h3>Video explicativo</h3>
+                    <p>Conoce al grupo y mira el recorrido completo del proyecto.</p>
+                    <span class="nav-card-link">Ver video →</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== INTEGRANTES DEL GRUPO =============== -->
+    <div class="team-grid">
+    <div class="team-card">
+        <div class="team-avatar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3 class="team-name">Diego Alejandro Fernández González</h3>
+        <p class="team-carnet">0907-24-25569</p>
+        <p class="team-role">Creacion de la Pagina Principal y HTML</p>
+    </div>
+    <div class="team-card">
+        <div class="team-avatar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3 class="team-name">Darvin Aroldo Marroquín y Marroquín</h3>
+        <p class="team-carnet">0907-24-6922</p>
+        <p class="team-role">Recursos y Videos Realizados</p>
+    </div>
+    <div class="team-card">
+        <div class="team-avatar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3 class="team-name">Lesly Carolina Méndez Martínez</h3>
+        <p class="team-carnet">0907-24-6943</p>
+        <p class="team-role">Estilos y Diseño de la Pagina (CSS y JavaScript)</p>
+    </div>
+    <div class="team-card">
+        <div class="team-avatar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3 class="team-name">Ronaldo Emanuel Nájera Argueta</h3>
+        <p class="team-carnet">0907-24-11516</p>
+        <p class="team-role">Código en MATLAB</p>
+    </div>
+    <div class="team-card">
+        <div class="team-avatar"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg></div>
+        <h3 class="team-name">Aníbal Alejandro Trigueros Pinto</h3>
+        <p class="team-carnet">0907-24-249</p>
+        <p class="team-role">Conclusiones y Diseño de cada Método</p>
+    </div>
+</div>
+
+    <!-- =============== PIE DE PÁGINA =============== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Beto Numérico</h3>
+                    <p>Proyecto Final · Métodos Numéricos · Sección A</p>
+                    <p>Primer Semestre 2026</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Universidad</h3>
+                    <p>Universidad Mariano Gálvez de Guatemala</p>
+                    <p>Facultad de Ingeniería en Sistemas</p>
+                    <p>Sede Jalapa</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Entrega</h3>
+                    <p>30 de mayo de 2026</p>
+                    <p>Profesor: Beto Numérico</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 · Hecho por estudiantes de Ingeniería en Sistemas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>

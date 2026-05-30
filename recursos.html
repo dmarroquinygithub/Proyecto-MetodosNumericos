@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <title>Recursos descargables · Beto Numérico</title>
+    <meta name="description" content="Descarga el código MATLAB y la aplicación App Designer del proyecto Beto Numérico.">
+    <link rel="stylesheet" href="css/styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;500;600;700&family=Patrick+Hand&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <!-- =============== ENCABEZADO Y MENU =============== -->
+    <header class="header">
+        <div class="container header-container">
+            <a href="index.html" class="logo">
+                <span class="logo-icon">π</span>
+                <span class="logo-text">Beto Numérico</span>
+            </a>
+            
+            <button class="menu-toggle" id="menuToggle" aria-label="Abrir menú">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+                        <nav class="nav" id="nav">
+                <a href="index.html" class="nav-link">Inicio</a>
+                <a href="taylor.html" class="nav-link">Taylor</a>
+                <a href="lagrange.html" class="nav-link">Lagrange</a>
+                <a href="faq.html" class="nav-link">FAQ</a>
+                <a href="recursos.html" class="nav-link active">Recursos</a>
+                <a href="conclusiones.html" class="nav-link">Conclusiones</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- =============== ENCABEZADO DE LA PAGINA =============== -->
+    <section class="method-header">
+        <div class="container">
+            <span class="method-tag">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                Recursos descargables
+            </span>
+            <h1 class="method-title">Material del proyecto</h1>
+            <p class="method-subtitle">
+                Aquí encontrarás el código fuente de los programas en MATLAB que desarrollamos
+                para los métodos de Taylor y Lagrange. Descárgalos, ejecútalos y modifícalos
+                a tu gusto.
+            </p>
+        </div>
+    </section>
+
+    <!-- =============== INDICACIONES PREVIAS =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3"/><line x1="12" y1="17" x2="12.01" y2="17"/></svg>
+                    Antes de descargar
+                </h3>
+                <p>
+                    Todos los archivos están diseñados para ejecutarse en <strong>MATLAB R2021a o superior</strong>.
+                    Los scripts <code>.m</code> se abren con doble clic y se ejecutan con <kbd>F5</kbd> o
+                    desde la pestaña <em>Run</em>. El archivo <code>.mlapp</code> requiere
+                    <strong>MATLAB App Designer</strong>, que viene incluido con la instalación
+                    estándar de MATLAB.
+                </p>
+
+                <div class="alert-box alert-info">
+                    Para los programas que usan matemática simbólica (Taylor), necesitas tener
+                    instalado el <strong>Symbolic Math Toolbox</strong>. Si no lo tienes, MATLAB
+                    te avisará al ejecutar.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== TARJETAS DE DESCARGA =============== -->
+    <section class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">
+                <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+                Archivos disponibles
+            </h2>
+            <p class="section-intro">
+                Cada tarjeta corresponde a un archivo del proyecto. Haz clic en
+                <em>Descargar</em> para obtenerlo.
+            </p>
+
+            <div class="resources-grid">
+
+                <!-- TARJETA 1: MetodoTaylor.m -->
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <div class="resource-card-icon">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="resource-card-title">MetodoTaylor.m</h3>
+                            <span class="resource-card-ext">SCRIPT .M</span>
+                        </div>
+                    </div>
+                    <p class="resource-card-description">
+                        Versión <strong>interactiva</strong> de la Serie de Taylor. Pide al usuario
+                        la función, el punto de expansión <em>a</em>, el orden <em>n</em> y el
+                        valor de <em>h</em> por consola. Incluye validación para el caso especial
+                        en que el valor real sea cero (evita división por cero al calcular el error
+                        porcentual). Genera la gráfica comparativa entre la función real y el
+                        polinomio aproximado.
+                    </p>
+                    <div class="resource-card-meta">
+                        Script · ~2 KB · MATLAB R2021a+
+                    </div>
+                    <a href="descargas/MetodoTaylor.m" download class="resource-card-download">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Descargar
+                    </a>
+                </div>
+
+                <!-- TARJETA 2: MetodoLagrange.mlapp -->
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <div class="resource-card-icon">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="resource-card-title">MetodoLagrange.mlapp</h3>
+                            <span class="resource-card-ext">APP DESIGNER</span>
+                        </div>
+                    </div>
+                    <p class="resource-card-description">
+                        Aplicación de <strong>Interpolación de Lagrange</strong> con interfaz gráfica
+                        desarrollada en <em>MATLAB App Designer</em>. Permite ingresar los vectores
+                        <em>x</em> e <em>y</em> en cuadros de texto y obtener el valor interpolado
+                        en un punto <em>xp</em> dado. Incluye validación: muestra un mensaje de error
+                        si los vectores tienen distinto tamaño.
+                    </p>
+                    <div class="resource-card-meta">
+                        App con GUI · ~27 KB · MATLAB R2021a+
+                    </div>
+                    <a href="descargas/MetodoLagrange.mlapp" download class="resource-card-download">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Descargar
+                    </a>
+                </div>
+
+                <!-- TARJETA 3: Guia Serie de Taylor (Word) -->
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <div class="resource-card-icon">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/><polyline points="9 9 10 9"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="resource-card-title">Guia_Serie_de_Taylor.docx</h3>
+                            <span class="resource-card-ext">GUÍA WORD</span>
+                        </div>
+                    </div>
+                    <p class="resource-card-description">
+                        Material de apoyo completo sobre la <strong>Serie de Taylor y Errores de Truncamiento</strong>.
+                        Cubre la construcción término a término, el residuo O(hⁿ), diferenciación numérica
+                        (diferencias hacia adelante, atrás y centradas), propagación de errores y número
+                        de condición. Incluye ejemplo resuelto de aproximación de cos(x) con tabla de convergencia.
+                    </p>
+                    <div class="resource-card-meta">
+                        Guía de estudio · ~14 KB · Microsoft Word
+                    </div>
+                    <a href="descargas/Guia_Serie_de_Taylor.docx" download class="resource-card-download">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Descargar
+                    </a>
+                </div>
+
+                <!-- TARJETA 4: Guia Interpolacion Lagrange (Word) -->
+                <div class="resource-card">
+                    <div class="resource-card-header">
+                        <div class="resource-card-icon">
+                            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/><polyline points="9 9 10 9"/></svg>
+                        </div>
+                        <div>
+                            <h3 class="resource-card-title">Guia_Interpolacion_Lagrange.docx</h3>
+                            <span class="resource-card-ext">GUÍA WORD</span>
+                        </div>
+                    </div>
+                    <p class="resource-card-description">
+                        Material de apoyo completo sobre la <strong>Interpolación Polinomial de Lagrange</strong>.
+                        Explica los polinomios base L<sub>i</sub>(x), los casos lineal y cuadrático con sus
+                        fórmulas explícitas, un ejemplo resuelto paso a paso para aproximar ln(2), el error
+                        de interpolación y la comparativa frente al método de Newton con diferencias divididas.
+                    </p>
+                    <div class="resource-card-meta">
+                        Guía de estudio · ~14 KB · Microsoft Word
+                    </div>
+                    <a href="descargas/Guia_Interpolacion_Lagrange.docx" download class="resource-card-download">
+                        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                        Descargar
+                    </a>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== COMO USAR LOS ARCHIVOS =============== -->
+    <section class="section">
+        <div class="container">
+            <div class="content-block">
+                <h3>
+                    <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="13" x2="15" y2="13"/><line x1="9" y1="17" x2="15" y2="17"/></svg>
+                    ¿Cómo ejecutar los archivos?
+                </h3>
+
+                <p><strong>Para los archivos <code>.m</code> (scripts):</strong></p>
+                <ol class="steps-list">
+                    <li>Descarga el archivo y guárdalo en una carpeta de tu computadora.</li>
+                    <li>Abre MATLAB y navega hasta esa carpeta usando el panel <em>Current Folder</em>.</li>
+                    <li>Haz doble clic en el archivo <code>.m</code> para abrirlo en el editor.</li>
+                    <li>Presiona <kbd>F5</kbd> o el botón <em>Run</em> para ejecutarlo.</li>
+                    <li>Sigue las instrucciones que aparezcan en la consola (solo aplica para <code>Ejercicio_Grupo.m</code>).</li>
+                </ol>
+
+                <p><strong>Para el archivo <code>.mlapp</code> (aplicación):</strong></p>
+                <ol class="steps-list">
+                    <li>Descarga el archivo <code>app1.mlapp</code> y guárdalo en una carpeta.</li>
+                    <li>En MATLAB, navega hasta esa carpeta.</li>
+                    <li>Haz doble clic en el archivo: se abrirá directamente la aplicación lista para usar. (Si en su lugar quieres editarla, ábrela desde App Designer con <em>Open</em>.)</li>
+                    <li>Ingresa los vectores <em>x</em> e <em>y</em> en formato MATLAB, por ejemplo: <code>[1 3 4]</code> y <code>[1 9 16]</code>.</li>
+                    <li>Ingresa el valor de <em>x</em> a interpolar (por ejemplo, <code>2</code>).</li>
+                    <li>Presiona el botón <em>Calcular</em> y observa el resultado en la etiqueta inferior.</li>
+                </ol>
+
+                <div class="alert-box alert-tip">
+                    <strong>Recomendación:</strong> después de descargar, prueba primero
+                    <code>MetodoTaylor1.m</code> (tiene datos predefinidos, así verificas que MATLAB
+                    funciona). Luego pasa a <code>Ejercicio_Grupo.m</code> para experimentar con tus
+                    propias funciones, y finalmente abre <code>app1.mlapp</code> para ver la interfaz
+                    gráfica en acción.
+                </div>
+
+                <div class="alert-box alert-warning">
+                    <strong>No abras los archivos en Bloc de notas o VS Code para ejecutarlos.</strong>
+                    Aunque puedes verlos como texto, los <code>.m</code> y <code>.mlapp</code> deben
+                    ejecutarse <em>dentro</em> de MATLAB para que el entorno los interprete
+                    correctamente.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== NAVEGACION ENTRE SECCIONES =============== -->
+    <section class="section" style="padding-top: 0;">
+        <div class="container">
+            <div class="section-nav">
+                <a href="faq.html" class="section-nav-link">← Anterior: FAQ</a>
+                <a href="conclusiones.html" class="section-nav-link">Siguiente: Conclusiones →</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =============== PIE DE PAGINA =============== -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-info">
+                    <h3>Beto Numérico</h3>
+                    <p>Proyecto Final · Métodos Numéricos · Sección A</p>
+                    <p>Primer Semestre 2026</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Universidad</h3>
+                    <p>Universidad Mariano Gálvez de Guatemala</p>
+                    <p>Facultad de Ingeniería en Sistemas</p>
+                    <p>Sede Jalapa</p>
+                </div>
+                <div class="footer-info">
+                    <h3>Entrega</h3>
+                    <p>30 de mayo de 2026</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 · Hecho por estudiantes de Ingeniería en Sistemas</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/script.js"></script>
+</body>
+</html>
